@@ -1,0 +1,68 @@
+/* Please import 2 fonts and 
+set the body and one other text element */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+@font-face {
+    font-family: "Hershey";
+    src: url("Hershey-Noailles-timesr.otf");
+}
+
+@font-face {
+    font-family: "Trattatello";
+    src: url("Trattatello.ttf");
+}
+
+
+
+body {
+
+    /* background-color: black; */
+    background-image: linear-gradient(180deg, rgb(219, 134, 134), rgb(183, 47, 81));
+
+    /* background-image: url('dog.jpg'); */
+    background-size: cover;
+    color: white;
+    font-family: 'Hershey';
+    margin: 20px;
+
+}
+
+h1 {
+    font-family: 'Hershey', 'Arial Narrow Bold', sans-serif;
+    font-size: 20pt;
+}
+
+a {
+    font-family: "Roboto Condensed";
+    color: chartreuse;
+    background-color: black;
+    font-size: 20pt;
+    text-decoration-style: wavy;
+    text-decoration-thickness: 1px;
+}
+
+a:hover {
+    background-color: pink;
+    color: black;
+    font-size: 40pt;
+}
+
+p {
+    font-size: 10pt;
+    line-height: 20pt;
+    width: 400px;
+}
+
+img {
+    width: 20px;
+    mix-blend-mode: color-burn;
+}
+
+#big {
+    width: 100%;
+}
+
+/* br {
+    height: 300px;
+} */

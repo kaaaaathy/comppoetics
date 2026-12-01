@@ -1,0 +1,26 @@
+body {
+    background-color: pink;
+    font-family: monospace;
+
+}
+
+h1 {
+    font-size: 100px;
+
+}
+
+p {}
+
+#answer {
+    background-color: lime;
+}
+
+button {
+    background: none;
+    border: 1px solid black;
+    background: black;
+    color: pink;
+    padding: 20px;
+}
+
+/* add your own styling here */

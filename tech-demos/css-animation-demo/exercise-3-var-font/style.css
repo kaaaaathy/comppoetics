@@ -1,0 +1,48 @@
+@font-face {
+    font-family: 'Exposure';
+    src: url('assets/Exposure-trial.ttf');
+}
+
+@font-face {
+    font-family: 'Harber';
+    src: url('assets/Harber-trial.ttf');
+}
+
+html,
+body {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+
+}
+
+#example1 {
+    font-family: 'Exposure';
+    font-size: 50px;
+    /* font-variation-settings: "EXPO" -100; */
+
+}
+
+#slider {
+    width: 400px;
+}
+
+#example2 {
+    font-family: "Harber";
+    font-size: 50px;
+    animation: 3s grow infinite alternate;
+}
+
+@keyframes grow {
+    from {
+        font-variation-settings: 'wght' 20, 'slnt' -10;
+    }
+
+    to {
+        font-variation-settings: 'wght' 0, 'slnt' 10;
+
+        /*add your own*/
+
+    }
+}
+
+p:hover {}

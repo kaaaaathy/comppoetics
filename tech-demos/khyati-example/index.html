@@ -1,0 +1,125 @@
+<html>
+
+<head>
+    <style>
+        html {
+            background-color: black;
+
+        }
+
+        body {
+            width: 500%;
+            height: 500%;
+            background-image: url('background.png');
+            background-position: 0%;
+            overflow: scroll;
+            margin: 0px;
+        }
+
+        #sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 500%;
+            height: 240%;
+            background-color: transparent;
+            z-index: 1;
+        }
+
+        #ground {
+            position: absolute;
+            left: 0px;
+            top: 240%;
+            /* define the start point of the ground as the same height value as sky */
+            width: 500%;
+            height: 250%;
+            background-color: transparent;
+            z-index: 2;
+        }
+
+        p {
+            font-family: monospace;
+            position: absolute;
+            font-size: 50px;
+        }
+
+        .sky-object {
+            color: lightblue;
+        }
+
+        .ground-object {
+            color: green;
+        }
+
+        /* use pseudoclasses here (className::after) to include your animations (I assume as gifs) */
+    </style>
+</head>
+
+<body>
+    <section id="sky"></section>
+    <section id="ground">
+
+        //put your interactive content here
+    </section>
+</body>
+
+
+<script type="text/javascript">
+    let skyGlyphs = ['a', 'b', 'c', 'd'];
+    let sky = document.getElementById('sky');
+
+    let groundGlyphs = ['a', 'b', 'c', 'd'];
+    let ground = document.getElementById('ground');
+
+
+
+    function makeGlyphs() {
+        //get the height of the sky and ground
+        let skyHeight = sky.offsetHeight;
+        let groundHeight = ground.offsetHeight;
+
+        //get the width of the window;
+        let width = window.innerWidth;
+
+
+        // This is going through ground glyph letters and rendering them at random ground Height and random page width
+        for (let i = 0; i < groundGlyphs.length; i++) {
+            let p = document.createElement('p');
+            // create element
+
+            p.innerText = groundGlyphs[i];
+            p.classList.add('ground-object');
+            // random positioning
+
+            p.style.left = Math.floor(Math.random() * width) + 'px';
+            p.style.top = Math.floor(Math.random() * groundHeight) + 'px';
+
+            // tell it to appear as a "child" element to sky section
+            ground.appendChild(p);
+        }
+
+
+        // This is going through sky glyph letters and rendering them at random sky Height and random page width
+        for (let i = 0; i < skyGlyphs.length; i++) {
+            // create element
+            let p = document.createElement('p');
+            p.innerText = skyGlyphs[i];
+            p.classList.add('sky-object');
+
+            // random positioning
+            p.style.left = Math.floor(Math.random() * width) + 'px';
+            p.style.top = Math.floor(Math.random() * skyHeight) + 'px';
+
+            // tell it to appear as a "child" element to sky section
+            sky.appendChild(p);
+        }
+
+
+    }
+
+    //call on the function to make it appear
+    makeGlyphs();
+
+</script>
+
+</html>
