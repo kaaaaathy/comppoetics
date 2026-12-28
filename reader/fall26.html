@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.6.12/dist/vue.js"></script>
+  <script src="https://code.jquery.com/jquery-3.5.0.js"></script>
+  <link rel="stylesheet" type="text/css" href="reader.css" media="screen" />
+  <title>Computational Poetics // Fall 2026</title>
+
+</head>
+
+<body style="overflow-x:hidden;">
+  <div class="header">
+    <p class="small">RISD Graphic Design • GRAPH-1125</p>
+    <h1>Computational Poetics Reader<br>Fall 2026 <a class="button" style="margin:0px"
+        href="https://kaaathy.com/comppoetics" target="_blank">?</a></h1>
+
+    <ul>A subset of projects from our wonderful class of 13 students! <br>For best results, view projects on Desktop or
+      tablet.
+  </div>
+  <!-- content -->
+  <div id="container" style="border-bottom:1px solid white">
+    <div class="top-level">
+      <div class="index small"></div>
+      <div class="small">NAME</div>
+      <div class="small">PROJECT</div>
+      <div></div>
+
+    </div>
+
+    <div class="reader-row" v-for="(item,index) in allItems">
+      <!-- Activate this if you want a toggle effect -->
+      <div class="inner-row ta-da"><img v-bind:src="item.img" class="r-image">
+
+        <div class="index small"><span class="decoration">✻</span>&nbsp;&nbsp;{{index + 1}}</div>
+
+        <div style="padding-right:5px;">{{item.artist}}</div>
+        <div style="padding-left:5px;" class="ta-da">{{item.project}}</div>
+        <div v-if="item.url"><a class="button" v-bind:href="item.url" target="_blank">Read</a></div>
+        <div v-else>
+          &nbsp; &nbsp; &nbsp;
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- end row element -->
+  </div>
+  <!-- end container element -->
+
+  <!-- flowers -->
+  <div id="flowers-field">
+    <div class="flowers-row"></div>
+  </div>
+
+
+
+  <script src="flowers.js"></script>
+
+
+  <script type="module">
+
+
+    new Vue({
+      el: "#container",
+      data: {
+        shownitem: 0,
+        allItems: [
+          {
+
+            artist: `Antonio Chen`,
+            project: `Taiwan Indigenous Languages`,
+            img: "fall26/antonio.png",
+            url: "https://antonio62703.github.io/language/"
+          },
+          {
+
+            artist: `Candice Lee`,
+            project: `Potholes of Providence`,
+            img: "fall26/candice.png",
+            url: ""
+          },
+          {
+
+            artist: `Maya Braunstein`,
+            project: `Sound Piece`,
+            img: "fall26/maya.png",
+            url: "https://drive.google.com/file/d/1f0dlzMNmj2qpd_sn6mGAL2AULXXi5sxb/view"
+          },
+          {
+
+            artist: `Ruzanna Rozman`,
+            project: `Untitled`,
+            img: "fall26/ruzanna.png",
+            url: ""
+          },
+          {
+
+            artist: `Clara Waldheim`,
+            project: `Cursed Objects`,
+            img: "fall26/clara.png",
+            url: "https://cursedobjects.neocities.org/"
+          },
+          {
+
+            artist: `Emma Hitchcock`,
+            project: `Rastos I Ekos`,
+            img: "fall26/emma.png",
+            url: "https://ehitchco-risd.github.io/rastos-i-ekos"
+          },
+          {
+
+            artist: `Emerald Jiang`,
+            project: `DeSIGN`,
+            img: "fall26/emerald.png",
+            url: "https://emerald01pd-cyber.github.io/DeSIGN%20Final/index.html"
+          },
+          {
+
+            artist: `Sophie Cronin`,
+            project: `sun rise/set`,
+            img: "fall26/sophie.png",
+            url: ""
+          }
+        ]
+      }
+    })
+  </script>
